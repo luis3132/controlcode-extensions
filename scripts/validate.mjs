@@ -36,6 +36,7 @@ for (const entry of registry.extensions ?? []) {
   if (!m.name) fail(`${rel}: falta name`);
   if (!m.description) fail(`${rel}: falta description (es lo que se ve en el catálogo)`);
   if (!fs.existsSync(path.join(dir, "README.md"))) fail(`${rel}: falta README.md`);
+  if (m.icon && (!m.icon.endsWith(".svg") || !fs.existsSync(path.join(dir, m.icon)))) fail(`${rel}: el logo ${m.icon} no existe o no es un SVG`);
   const c = m.contributes ?? {};
   for (const v of c.views ?? []) {
     for (const file of [v.entry, v.icon].filter(Boolean)) {
