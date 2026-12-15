@@ -1,0 +1,10 @@
+{
+  "name": "Control Code",
+  "extensions": [
+    { "path": "database" },
+    { "path": "docker" },
+    { "path": "typescript" },
+    { "path": "rust" },
+    { "path": "java" }
+  ]
+}
